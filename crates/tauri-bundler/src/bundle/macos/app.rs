@@ -455,7 +455,7 @@ fn copy_frameworks_to_bundle(
 ) -> crate::Result<Vec<SignTarget>> {
   let mut paths = Vec::new();
 
-  let frameworks = settings.macos().frameworks.clone().unwrap_or_default();
+  let frameworks = settings.macos().frameworks.clone().unwrap();
   if frameworks.is_empty() {
     return Ok(paths);
   }
