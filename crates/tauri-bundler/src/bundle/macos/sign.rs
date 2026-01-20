@@ -56,7 +56,10 @@ pub fn sign(
       Some(Entitlements::Plist(plist)) => {
         let mut temp_file = tempfile::NamedTempFile::new()?;
         plist::to_writer_xml(temp_file.as_file_mut(), &plist)?;
-        (Some(temp_file.path().to_path_buf()), Some(temp_file))
+        let path = temp_file.path();
+        let path_ptr = path as *const _ as *const PathBuf;
+        let owned_path = unsafe { (*path_ptr).clone() };
+        (Some(owned_path), Some(temp_file))
       }
       None => (None, None),
     };
