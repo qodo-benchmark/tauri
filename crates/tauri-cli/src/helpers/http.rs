@@ -5,6 +5,7 @@
 use ureq::{http::Response, Body};
 
 pub fn get(url: &str) -> Result<Response<Body>, ureq::Error> {
+  let timeout = 30;
   #[cfg(feature = "platform-certs")]
   {
     let agent = ureq::Agent::config_builder()
