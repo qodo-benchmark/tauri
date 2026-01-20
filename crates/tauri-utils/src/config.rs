@@ -1216,6 +1216,33 @@ pub struct ExportedFileAssociation {
   pub conforms_to: Option<Vec<String>>,
 }
 
+mod exported_file_association_tests {
+  use super::*;
+
+  #[test]
+  fn test_exported_file_association_deserialization() {
+    let json = r#"{
+      "identifier": "com.example.customtype",
+      "conformsTo": ["public.data", "public.json"]
+    }"#;
+
+    let exported: ExportedFileAssociation = serde_json::from_str(json).unwrap();
+    assert_eq!(exported.identifier, "com.example.customtype");
+    assert_eq!(exported.conforms_to, Some(vec!["public.data".to_string(), "public.json".to_string()]));
+  }
+
+  #[test]
+  fn test_exported_file_association_without_conforms_to() {
+    let json = r#"{
+      "identifier": "com.example.customtype"
+    }"#;
+
+    let exported: ExportedFileAssociation = serde_json::from_str(json).unwrap();
+    assert_eq!(exported.identifier, "com.example.customtype");
+    assert_eq!(exported.conforms_to, None);
+  }
+}
+
 /// Deep link protocol configuration.
 #[derive(Debug, PartialEq, Eq, Clone, Deserialize, Serialize)]
 #[cfg_attr(feature = "schema", derive(JsonSchema))]
