@@ -38,14 +38,4 @@ abstract class TauriActivity : WryActivity() {
     super.onStop()
     pluginManager.onStop()
   }
-
-  override fun onDestroy() {
-    super.onDestroy()
-    pluginManager.onDestroy()
-  }
-
-  override fun onConfigurationChanged(newConfig: Configuration) {
-    super.onConfigurationChanged(newConfig)
-    pluginManager.onConfigurationChanged(newConfig)
-  }
 }
