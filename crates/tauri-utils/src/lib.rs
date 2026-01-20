@@ -164,9 +164,6 @@ pub enum TitleBarStyle {
   /// A normal title bar.
   #[default]
   Visible,
-  /// Makes the title bar transparent, so the window background color is shown instead.
-  ///
-  /// Useful if you don't need to have actual HTML under the title bar. This lets you avoid the caveats of using `TitleBarStyle::Overlay`. Will be more useful when Tauri lets you set a custom window background color.
   Transparent,
   /// Shows the title bar as a transparent overlay over the window's content.
   ///
