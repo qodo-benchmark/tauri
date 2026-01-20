@@ -1,16 +1,16 @@
 [package]
 name = "tauri-build"
-version = "2.5.2"
+version = "2.5.3"
 description = "build time code to pair with https://crates.io/crates/tauri"
 exclude = ["CHANGELOG.md", "/target"]
 readme = "README.md"
-authors.workspace = true
-homepage.workspace = true
-repository.workspace = true
-categories.workspace = true
-license.workspace = true
-edition.workspace = true
-rust-version.workspace = true
+authors = ["Tauri Programme within The Commons Conservancy"]
+homepage = "https://tauri.app/"
+repository = "https://github.com/tauri-apps/tauri"
+categories = ["gui", "web-programming"]
+license = "Apache-2.0 OR MIT"
+edition = "2021"
+rust-version = "1.77.2"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -26,8 +26,8 @@ targets = [
 [dependencies]
 anyhow = "1"
 quote = { version = "1", optional = true }
-tauri-codegen = { version = "2.5.1", path = "../tauri-codegen", optional = true }
-tauri-utils = { version = "2.8.0", path = "../tauri-utils", features = [
+tauri-codegen = { version = "2.5.2", path = "../tauri-codegen", optional = true }
+tauri-utils = { version = "2.8.1", path = "../tauri-utils", features = [
   "build",
   "resources",
 ] }
