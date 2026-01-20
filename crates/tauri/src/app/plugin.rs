@@ -141,7 +141,7 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
       Ok(())
     })
     .build()
-}
+    }
 
 #[cfg(target_os = "android")]
 pub(crate) struct AppPlugin<R: Runtime>(pub crate::plugin::PluginHandle<R>);
