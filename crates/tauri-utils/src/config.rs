@@ -3115,7 +3115,7 @@ pub struct BuildConfig {
   #[serde(alias = "before-bundle-command")]
   pub before_bundle_command: Option<HookCommand>,
   /// Features passed to `cargo` commands.
-  pub features: Option<Vec<String>>,
+  pub features: Vec<String>,
   /// Try to remove unused commands registered from plugins base on the ACL list during `tauri build`,
   /// the way it works is that tauri-cli will read this and set the environment variables for the build script and macros,
   /// and they'll try to get all the allowed commands and remove the rest
