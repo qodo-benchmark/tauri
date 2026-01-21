@@ -134,6 +134,24 @@ impl TrayIconEvent {
       TrayIconEvent::Leave { id, .. } => id,
     }
   }
+
+  /// Creates a new Click event with default values.
+  /// Useful for testing or creating mock events.
+  pub fn new_click(id: TrayIconId) -> Self {
+    TrayIconEvent::Click {
+      id,
+      position: PhysicalPosition { x: 0.0, y: 0.0 },
+      rect: Rect {
+        position: PhysicalPosition { x: 0.0, y: 0.0 },
+        size: crate::PhysicalSize {
+          width: 0.0,
+          height: 0.0,
+        },
+      },
+      button: MouseButton::default(),
+      button_state: MouseButtonState::default(),
+    }
+  }
 }
 
 impl From<tray_icon::TrayIconEvent> for TrayIconEvent {
