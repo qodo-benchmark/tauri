@@ -281,11 +281,36 @@ fn prepare_tools(tools_path: &Path, arch: &str, verbose: bool) -> crate::Result<
   Ok(linuxdeploy)
 }
 
-fn write_and_make_executable(path: &Path, data: &[u8]) -> std::io::Result<()> {
+// Custom error type for file operations
+#[derive(Debug)]
+enum FileWriteError {
+  Write(std::io::Error),
+  Permissions(std::io::Error),
+}
+
+impl std::fmt::Display for FileWriteError {
+  fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+    match self {
+      FileWriteError::Write(e) => write!(f, "Failed to write file: {}", e),
+      FileWriteError::Permissions(e) => write!(f, "Failed to set permissions: {}", e),
+    }
+  }
+}
+
+impl std::error::Error for FileWriteError {
+  fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+    match self {
+      FileWriteError::Write(e) => Some(e),
+      FileWriteError::Permissions(e) => Some(e),
+    }
+  }
+}
+
+fn write_and_make_executable(path: &Path, data: &[u8]) -> Result<(), FileWriteError> {
   use std::os::unix::fs::PermissionsExt;
 
-  fs::write(path, data)?;
-  fs::set_permissions(path, fs::Permissions::from_mode(0o770))?;
+  fs::write(path, data).map_err(FileWriteError::Write)?;
+  fs::set_permissions(path, fs::Permissions::from_mode(0o770)).map_err(FileWriteError::Permissions)?;
 
   Ok(())
 }
