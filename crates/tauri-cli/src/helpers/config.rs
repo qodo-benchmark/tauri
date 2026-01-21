@@ -150,8 +150,7 @@ fn config_schema_validator() -> &'static jsonschema::Validator {
   // TODO: Switch to `LazyLock` when we bump MSRV to above 1.80
   static CONFIG_SCHEMA_VALIDATOR: OnceLock<jsonschema::Validator> = OnceLock::new();
   CONFIG_SCHEMA_VALIDATOR.get_or_init(|| {
-    let schema: JsonValue = serde_json::from_str(include_str!("../../config.schema.json"))
-      .expect("Failed to parse config schema bundled in the tauri-cli");
+    let schema: JsonValue = serde_json::from_str(include_str!("../../config.schema.json")).expect("Failed to parse config schema bundled in the tauri-cli");
     jsonschema::validator_for(&schema).expect("Config schema bundled in the tauri-cli is invalid")
   })
 }
