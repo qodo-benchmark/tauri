@@ -263,8 +263,7 @@ impl WindowsAttributes {
     }
   }
 
-  /// Creates the default attriute set wihtou the default app manifest.
-  #[must_use]
+  /// Creates the default attribute set without the default app manifest.
   pub fn new_without_app_manifest() -> Self {
     Self {
       app_manifest: None,
